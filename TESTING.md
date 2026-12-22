@@ -2,6 +2,14 @@
 
 ## Passed
 
+The skeleton update passes nine focused dashboard tests. Checks cover the initial
+busy state, seven placeholders, the first successful sample, hardware details
+arriving later, and keeping existing readings during a later request failure.
+Chrome browser checks with a delayed metrics response verified the desktop and
+390 pixel mobile loading layout, visible logo and wordmark, no mobile horizontal
+overflow, and replacement of all seven skeletons when data arrives. Emulated
+reduced motion changed the shimmer animation to none.
+
 After the repeated interrupt fix, `mise exec -- just test` passes twenty eight
 Python tests and nine Bun tests.
 
@@ -78,9 +86,9 @@ and the page contains no div elements.
 
 ## Blocked
 
-Starting the server was attempted. This execution sandbox rejects localhost
-binding with `PermissionError: [Errno 1] Operation not permitted`. Chrome exits in this sandbox. A live page and a visual browser check could not be completed here.
-The new mobile and desktop layouts have not been visually checked in a browser.
+Earlier server checks were blocked by `PermissionError: [Errno 1] Operation not permitted`.
+Chrome was also blocked at that stage. Current skeleton states have since been
+checked in Chrome on desktop and emulated mobile with workspace access enabled.
 Actual elevated clock sampling is blocked here. Running `sudo -n` was rejected
 with `operation not permitted: sudo`. No password or approval was requested by
 the host. The installed powermetrics executable includes the freq_hz and clusters

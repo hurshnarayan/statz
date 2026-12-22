@@ -11,24 +11,27 @@
   <header class="app-header">
     <h1 aria-label="Statz"><svg class="brand-mark" viewBox="0 0 64 48" aria-hidden="true"><path d="M22 4H60L54 18H40L42 12H28L52 28L46 44H4L10 30H24L22 36H36L12 20L18 8Z"/></svg></h1>
   </header>
-  <main>
-    <aside id="health" role="status"><strong id="health-text">Reading your system…</strong></aside>
+  <aside id="health" role="status"><strong id="health-text">Reading your system…</strong></aside>
+  <main id="dashboard" aria-busy="true">
       <section class="summary" aria-label="Current system readings">
         <article>
+          <span class="card-skeleton" aria-hidden="true"></span>
           <h2 id="cpu-model">Reading processor model…</h2>
           <p class="reading"><strong id="cpu">...</strong><span>%</span></p>
           <p class="caption">CPU use</p>
           <p class="caption" id="cpu-clock">Reading clock…</p>
         </article>
         <article>
+          <span class="card-skeleton" aria-hidden="true"></span>
           <header class="section-title"><h2>Memory</h2><span id="memory-percent">...</span></header>
           <p class="reading"><strong id="memory">...</strong><span>GiB</span></p>
           <p class="caption" id="memory-total">Reading memory…</p>
           <meter id="memory-meter" min="0" max="100" value="0" aria-label="Memory used"></meter>
           <p class="hardware-detail" id="ram-model">Reading RAM details…</p>
-          <p class="hardware-detail" id="ram-speed">Reading memory speed…</p>
+          <p class="hardware-detail" id="ram-speed" hidden>Reading memory speed…</p>
         </article>
         <article>
+          <span class="card-skeleton" aria-hidden="true"></span>
           <header class="section-title"><h2>Storage</h2><span id="disk-percent">...</span></header>
           <p class="reading"><strong id="disk">...</strong><span>GiB</span></p>
           <p class="caption" id="disk-total">Reading storage…</p>
@@ -36,6 +39,7 @@
           <p class="hardware-detail" id="disk-free">Reading free space…</p>
         </article>
         <article class="temperature-summary">
+          <span class="card-skeleton" aria-hidden="true"></span>
           <header class="section-title"><h2>Temperature</h2><span id="temp-source">Checking</span></header>
           <p class="reading"><strong id="temperature">...</strong><span>°C</span></p>
           <p class="temp-peak"><span id="temp-peak-label">Recent high</span><strong id="temp-high">...</strong></p>
@@ -43,17 +47,20 @@
       </section>
       <section class="overview" aria-label="Live system measurements">
         <article class="cpu">
+          <span class="card-skeleton" aria-hidden="true"></span>
           <header class="section-title"><h2><svg class="icon" aria-hidden="true"><use href="/icons.svg#memory"></use></svg>CPU activity</h2><span id="core-count">CPU</span></header>
           <canvas id="cpu-chart" role="img" aria-label="CPU use over the last 60 readings"></canvas>
           <p class="chart-label"><span id="cpu-scale">CPU history</span><span>Now</span></p>
           <section id="cores" aria-label="CPU use per core"></section>
         </article>
         <article class="temperature">
+          <span class="card-skeleton" aria-hidden="true"></span>
           <header class="section-title"><h2><svg class="icon" aria-hidden="true"><use href="/icons.svg#thermostat"></use></svg>Temperature</h2></header>
           <canvas id="temp-chart" role="img" aria-label="Temperature over the last 60 readings"></canvas>
           <p class="chart-label"><span id="temp-scale">Temperature history</span><span>Now</span></p>
         </article>
         <article class="network">
+          <span class="card-skeleton" aria-hidden="true"></span>
           <header class="section-title"><h2><svg class="icon" aria-hidden="true"><use href="/icons.svg#network"></use></svg>Network</h2><span id="internet">Checking…</span></header>
           <section class="network-readings" aria-label="Network transfer speeds">
             <section><p class="caption"><svg class="icon" aria-hidden="true"><use href="/icons.svg#download"></use></svg>Download</p><p class="speed"><strong id="download">...</strong><span id="download-unit">KiB/s</span></p></section>

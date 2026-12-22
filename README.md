@@ -8,6 +8,12 @@ It monitors the computer running Python, including a Mac, a Linux laptop, or a P
 The app uses Python and psutil. Bun starts project commands, and just provides
 shortcuts. There are no JavaScript packages to install and no cloud service.
 
+Cards show soft shimmer placeholders until the first live readings arrive.
+The S logo and background Statz wordmark stay visible. Hardware details that
+take longer to load keep their own small placeholders. Reduced motion settings
+disable the shimmer. Later connection failures keep the last readings visible
+and show a reconnect message instead of restarting the skeleton.
+
 ## First setup on macOS
 
 Install [mise](https://mise.jdx.dev/getting-started.html) first. Open a terminal

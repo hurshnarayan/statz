@@ -80,10 +80,13 @@ function render(data) {
   $('cpu-clock').textContent = clocks.length
     ? `CPU speed ${highest.toFixed(2)} GHz`
     : data.cpu.clock_mhz ? `CPU speed ${(data.cpu.clock_mhz / 1000).toFixed(2)} GHz` : loadingHardware ? 'Reading clock…' : clockMissing;
+  $('cpu-model').classList.toggle('loading-field', loadingHardware && !data.hardware?.cpu_model);
+  $('cpu-clock').classList.toggle('loading-field', loadingHardware && !clocks.length && !data.cpu.clock_mhz);
   const modules = data.hardware?.memory || [];
   const names = [...new Set(modules.map(item => [item.name, item.type].filter(Boolean).join(' ')).filter(Boolean))];
   const speeds = [...new Set(modules.map(item => item.speed).filter(Boolean))];
   $('ram-model').textContent = names.join(', ') || (loadingHardware ? 'Reading RAM details…' : 'RAM details not reported');
+  $('ram-model').classList.toggle('loading-field', loadingHardware && !names.length);
   $('ram-speed').hidden = !speeds.length;
   $('ram-speed').textContent = speeds.join(', ');
   $('cpu').textContent = data.cpu.percent.toFixed(0);
@@ -134,6 +137,7 @@ function render(data) {
   $('temp-peak-label').textContent = data.temperature.simulated ? 'Demo high' : 'Recent high';
   $('temp-high').textContent = `${peak.toFixed(1)} °C`;
   drawCharts();
+  $('dashboard').setAttribute('aria-busy', 'false');
   updatePageScroll();
 }
 

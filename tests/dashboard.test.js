@@ -45,7 +45,7 @@ const sample = (value = 20) => ({
   health: { ok: true, message: 'Everything looks good' }
 });
 
-async function page() {
+async function page(fetchMetrics = async () => ({ ok: true, json: async () => sample() })) {
   const html = readFileSync(new URL('../static/index.html', import.meta.url), 'utf8');
   const elements = Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m => [m[1], new Element()]));
   Object.entries(elements).forEach(([id, element]) => {
@@ -65,7 +65,7 @@ async function page() {
       return elements[id];
     }, createElement: tag => new Element(tag) },
     window: browser, performance, Date, AbortSignal,
-    fetch: async () => ({ ok: true, json: async () => sample() }),
+    fetch: fetchMetrics,
     setTimeout: (callback, delay) => timers.push({ callback, delay })
   });
   vm.runInContext(readFileSync(new URL('../static/dashboard.js', import.meta.url), 'utf8'), context);
@@ -116,6 +116,27 @@ test('real sensor label, alert state and automatic recovery', async () => {
   context.fetch = async () => ({ ok: true, json: async () => ({ ...sample(), timestamp: 1 }) });
   await vm.runInContext('refresh()', context);
   expect(e['health-text'].textContent).toContain('Live data unavailable');
+});
+
+test('card skeletons wait for data, keep branding visible and do not return after a connection failure', async () => {
+  let finish;
+  const pending = new Promise(resolve => { finish = resolve; });
+  const { elements: e, context } = await page(() => pending);
+  expect(e.dashboard.getAttribute('aria-busy')).toBe('true');
+  const html = readFileSync(new URL('../static/index.html', import.meta.url), 'utf8');
+  expect([...html.matchAll(/class="card-skeleton" aria-hidden="true"/g)].length).toBe(7);
+  expect(html).toContain('class="brand-mark"');
+  expect(html).toContain('<footer class="wordmark"');
+  context.fetch = async () => { throw new Error('Unavailable'); };
+  await vm.runInContext('refresh()', context);
+  expect(e.dashboard.getAttribute('aria-busy')).toBe('true');
+  expect(e['health-text'].textContent).toContain('Reconnecting');
+  finish({ ok: true, json: async () => sample() });
+  await new Promise(resolve => setImmediate(resolve));
+  expect(e.dashboard.getAttribute('aria-busy')).toBe('false');
+  expect(e.cpu.textContent).toBe('20');
+  await vm.runInContext('refresh()', context);
+  expect(e.dashboard.getAttribute('aria-busy')).toBe('false');
 });
 
 test('single down arrow scrolls to bottom, disappears there and respects reduced motion', async () => {
@@ -179,11 +200,15 @@ test('hardware identity, clock and RAM details remain honest when unavailable', 
   vm.runInContext('render(next)', context);
   expect(e['cpu-model'].textContent).toBe('Reading processor model…');
   expect(e['ram-model'].textContent).toBe('Reading RAM details…');
+  expect(e['cpu-model'].classList.contains('loading-field')).toBe(true);
+  expect(e['ram-model'].classList.contains('loading-field')).toBe(true);
   context.next.hardware = { status: 'ready', platform: 'macOS', cpu_model: 'Apple M4 Max',
     memory: [{ name: 'Hynix', type: 'LPDDR5', speed: '' }] };
   vm.runInContext('render(next)', context);
   expect(e['cpu-model'].textContent).toBe('Apple M4 Max');
   expect(e['ram-model'].textContent).toBe('Hynix LPDDR5');
+  expect(e['cpu-model'].classList.contains('loading-field')).toBe(false);
+  expect(e['ram-model'].classList.contains('loading-field')).toBe(false);
   expect(e['ram-speed'].hidden).toBe(true);
   expect(e['cpu-clock'].textContent).toContain('Start with just dev');
   context.next.cpu.clock_clusters = [{ name: 'E-Cluster', mhz: 972 }, { name: 'P-Cluster', mhz: 3200 }];
