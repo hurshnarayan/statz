@@ -1,0 +1,6 @@
+The icons in static/icons.svg are Google Material Icons by Google LLC.
+Source: https://github.com/google/material-design-icons
+License: Apache License, Version 2.0
+https://www.apache.org/licenses/LICENSE-2.0
+The license text is included in LICENSE.material-icons.
+The original icon paths are combined into an SVG symbol file for local use.

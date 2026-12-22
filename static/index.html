@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statz</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>Statz</h1>
+  </header>
+  <main>
+    <aside id="health" role="status"><strong id="health-text">Reading your system…</strong></aside>
+      <section class="summary" aria-label="Current system readings">
+        <article>
+          <h2 id="cpu-model">Reading processor model…</h2>
+          <p class="reading"><strong id="cpu">...</strong><span>%</span></p>
+          <p class="caption">CPU use</p>
+          <p class="caption" id="cpu-clock">Reading clock…</p>
+        </article>
+        <article>
+          <header class="section-title"><h2>Memory</h2><span id="memory-percent">...</span></header>
+          <p class="reading"><strong id="memory">...</strong><span>GiB</span></p>
+          <p class="caption" id="memory-total">Reading memory…</p>
+          <meter id="memory-meter" min="0" max="100" value="0" aria-label="Memory used"></meter>
+          <p class="hardware-detail" id="ram-model">Reading RAM details…</p>
+          <p class="hardware-detail" id="ram-speed">Reading memory speed…</p>
+        </article>
+        <article>
+          <header class="section-title"><h2>Storage</h2><span id="disk-percent">...</span></header>
+          <p class="reading"><strong id="disk">...</strong><span>GiB</span></p>
+          <p class="caption" id="disk-total">Reading storage…</p>
+          <meter id="disk-meter" min="0" max="100" value="0" aria-label="Storage used"></meter>
+          <p class="hardware-detail" id="disk-free">Reading free space…</p>
+        </article>
+        <article class="temperature-summary">
+          <header class="section-title"><h2>Temperature</h2><span id="temp-source">Checking</span></header>
+          <p class="reading"><strong id="temperature">...</strong><span>°C</span></p>
+          <p class="temp-peak"><span id="temp-peak-label">Recent high</span><strong id="temp-high">...</strong></p>
+        </article>
+      </section>
+      <section class="overview" aria-label="Live system measurements">
+        <article class="cpu">
+          <header class="section-title"><h2><svg class="icon" aria-hidden="true"><use href="/icons.svg#memory"></use></svg>CPU activity</h2><span id="core-count">CPU</span></header>
+          <canvas id="cpu-chart" role="img" aria-label="CPU use over the last 60 readings"></canvas>
+          <p class="chart-label"><span id="cpu-scale">CPU history</span><span>Now</span></p>
+          <section id="cores" aria-label="CPU use per core"></section>
+        </article>
+        <article class="temperature">
+          <header class="section-title"><h2><svg class="icon" aria-hidden="true"><use href="/icons.svg#thermostat"></use></svg>Temperature</h2></header>
+          <canvas id="temp-chart" role="img" aria-label="Temperature over the last 60 readings"></canvas>
+          <p class="chart-label"><span id="temp-scale">Temperature history</span><span>Now</span></p>
+        </article>
+        <article class="network">
+          <header class="section-title"><h2><svg class="icon" aria-hidden="true"><use href="/icons.svg#network"></use></svg>Network</h2><span id="internet">Checking…</span></header>
+          <section class="network-readings" aria-label="Network transfer speeds">
+            <section><p class="caption"><svg class="icon" aria-hidden="true"><use href="/icons.svg#download"></use></svg>Download</p><p class="speed"><strong id="download">...</strong><span id="download-unit">KiB/s</span></p></section>
+            <section><p class="caption"><svg class="icon" aria-hidden="true"><use href="/icons.svg#upload"></use></svg>Upload</p><p class="speed"><strong id="upload">...</strong><span id="upload-unit">KiB/s</span></p></section>
+          </section>
+          <canvas id="network-chart" role="img" aria-label="Download and upload speed over the last 60 readings"></canvas>
+          <p class="chart-label"><span><span class="legend-download">Download</span> / <span class="legend-upload">Upload</span></span><span>All interfaces</span></p>
+        </article>
+      </section>
+  </main>
+  <footer class="wordmark" aria-hidden="true">Statz</footer>
+  <button class="scroll-arrow" id="page-down" type="button" aria-label="Scroll to bottom" hidden><svg aria-hidden="true"><use href="/icons.svg#arrow-down"></use></svg></button>
+</body>
+</html>

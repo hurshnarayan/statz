@@ -1,0 +1,9 @@
+{
+  "name": "statz",
+  "private": true,
+  "scripts": {
+    "setup": "bun scripts/project.ts setup",
+    "dev": "bun scripts/project.ts dev",
+    "test": "bun scripts/project.ts test"
+  }
+}
